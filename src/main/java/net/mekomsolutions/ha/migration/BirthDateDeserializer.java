@@ -11,7 +11,7 @@ import tools.jackson.databind.deser.std.StdDeserializer;
 
 public class BirthDateDeserializer extends StdDeserializer<LocalDate> {
 	
-	private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 	
 	public BirthDateDeserializer() {
 		super(LocalDate.class);
