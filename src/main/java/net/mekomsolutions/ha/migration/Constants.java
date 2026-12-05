@@ -24,11 +24,11 @@ public class Constants {
 	
 	public final static String PROP_ATTR_TYPE_UUID_ETHNICITY = "attribute.type.uuid.ethnicity";
 	
-	public final static String PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS = "attribute.ethnicity.answers.concept.uuids";
+	public final static String PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS = "attribute.answers.concept.uuids.ethnicity";
 	
 	public final static String PROP_ATTR_TYPE_UUID_MARITAL_STATUS = "attribute.type.uuid.marital.status";
 	
-	public final static String PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS = "attribute.marital.status.answers.concept.uuids";
+	public final static String PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS = "attribute.answers.concept.uuids.marital.status";
 	
 	public final static String PROP_ATTR_TYPE_UUID_PHONE = "attribute.type.uuid.phone";
 	
