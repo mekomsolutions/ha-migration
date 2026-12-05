@@ -135,7 +135,7 @@ public class ProcessorTest extends BaseContextTest {
 		verifyAddress(jsonNodes.get(4), pat1Uuid, "GUATEMALA", "GUATEMALA", "CIUDAD DE GUATEMALA", "CALLE REAL 1-23",
 		    "ZONA 1");
 		verifyAttribute(jsonNodes.get(5), pat1Uuid, "attr-type-ethnicity", "LADINO");
-		verifyAttribute(jsonNodes.get(6), pat1Uuid, "attr-type-marital-status", "SOLTERO");
+		verifyAttribute(jsonNodes.get(6), pat1Uuid, "attr-type-marital-status", "11111111-1111-1111-1111-111111111111");
 		verifyAttribute(jsonNodes.get(7), pat1Uuid, "attr-type-phone", "55512345");
 		verifyAttribute(jsonNodes.get(8), pat1Uuid, "attr-type-birth-place", "GUATEMALA");
 		verifyAttribute(jsonNodes.get(9), pat1Uuid, "attr-type-spouse", "PEDRO MORALES");
@@ -154,7 +154,7 @@ public class ProcessorTest extends BaseContextTest {
 		verifyIdentifier(jsonNodes.get(19), pat2Uuid, "type-uuid-2", "1478523690202", false);
 		verifyAddress(jsonNodes.get(20), pat2Uuid, "GUATEMALA", "QUETZALTENANGO", "QUETZALTENANGO", "", "CANTON CENTRO");
 		verifyAttribute(jsonNodes.get(21), pat2Uuid, "attr-type-ethnicity", "MAYA");
-		verifyAttribute(jsonNodes.get(22), pat2Uuid, "attr-type-marital-status", "CASADO");
+		verifyAttribute(jsonNodes.get(22), pat2Uuid, "attr-type-marital-status", "22222222-2222-2222-2222-222222222222");
 		verifyAttribute(jsonNodes.get(23), pat2Uuid, "attr-type-phone", "44456789");
 		verifyAttribute(jsonNodes.get(24), pat2Uuid, "attr-type-birth-place", "QUETZALTENANGO");
 		verifyAttribute(jsonNodes.get(25), pat2Uuid, "attr-type-spouse", "");

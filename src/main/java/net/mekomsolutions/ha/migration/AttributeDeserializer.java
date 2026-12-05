@@ -1,5 +1,10 @@
 package net.mekomsolutions.ha.migration;
 
+import static net.mekomsolutions.ha.migration.Constants.PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS;
+
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.core.env.Environment;
 
 import net.mekomsolutions.ha.migration.model.PersonAttribute;
@@ -23,18 +28,25 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 	
 	private final boolean isNumber;
 	
+	private final Map<String, String> valueConceptUuidMap;
+	
 	public AttributeDeserializer() {
-		this(null, false);
+		this(null, false, Map.of());
 	}
 	
 	public AttributeDeserializer(String attributeTypeUuid) {
-		this(attributeTypeUuid, false);
+		this(attributeTypeUuid, false, Map.of());
 	}
 	
 	public AttributeDeserializer(String attributeTypeUuid, boolean isNumber) {
+		this(attributeTypeUuid, isNumber, Map.of());
+	}
+	
+	private AttributeDeserializer(String attributeTypeUuid, boolean isNumber, Map<String, String> valueConceptUuidMap) {
 		super(PersonAttribute.class);
 		this.attributeTypeUuid = attributeTypeUuid;
 		this.isNumber = isNumber;
+		this.valueConceptUuidMap = valueConceptUuidMap;
 	}
 	
 	@Override
@@ -45,7 +57,12 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 			env = Context.getBean(Environment.class);
 		}
 		
-		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber());
+		Map<String, String> valueConceptUuidMap = Map.of();
+		if (Constants.PROP_ATTR_TYPE_UUID_MARITAL_STATUS.equals(propName)) {
+			valueConceptUuidMap = parseMappings(env.getProperty(PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS));
+		}
+		
+		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber(), valueConceptUuidMap);
 	}
 	
 	@Override
@@ -61,12 +78,22 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 		}
 		
 		PersonAttribute attribute = new PersonAttribute();
-		attribute.setValue(value);
+		attribute.setValue(valueConceptUuidMap.get(value));
 		attribute.setAttributeTypeUuid(attributeTypeUuid);
 		attribute.setPersonAttributeTypeUuid(Constants.SYNC_CLASS_ATTRIB_TYPE_LIGHT + "(" + attributeTypeUuid + ")");
 		attribute.setCreatorUuid(Constants.SYNC_CLASS_USER_LIGHT + "(" + Constants.DAEMON_USER_UUID + ")");
 		attribute.setDateCreated(Processor.date);
 		return attribute;
+	}
+	
+	private Map<String, String> parseMappings(String mappings) {
+		Map<String, String> result = new HashMap<>();
+		for (String mapping : mappings.split(",")) {
+			final String[] pair = mapping.trim().split(":", -1);
+			result.put(pair[0].trim(), pair[1].trim());
+		}
+		
+		return Map.copyOf(result);
 	}
 	
 }
