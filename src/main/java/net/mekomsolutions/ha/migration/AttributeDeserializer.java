@@ -1,5 +1,6 @@
 package net.mekomsolutions.ha.migration;
 
+import static net.mekomsolutions.ha.migration.Constants.PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS;
 import static net.mekomsolutions.ha.migration.Constants.PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS;
 
 import java.util.HashMap;
@@ -60,6 +61,8 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 		Map<String, String> valueConceptUuidMap = Map.of();
 		if (Constants.PROP_ATTR_TYPE_UUID_MARITAL_STATUS.equals(propName)) {
 			valueConceptUuidMap = parseMappings(env.getProperty(PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS));
+		} else if (Constants.PROP_ATTR_TYPE_UUID_ETHNICITY.equals(propName)) {
+			valueConceptUuidMap = parseMappings(env.getProperty(PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS));
 		}
 		
 		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber(), valueConceptUuidMap);
@@ -78,7 +81,7 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 		}
 		
 		PersonAttribute attribute = new PersonAttribute();
-		attribute.setValue(valueConceptUuidMap.get(value));
+		attribute.setValue(valueConceptUuidMap.getOrDefault(value, value));
 		attribute.setAttributeTypeUuid(attributeTypeUuid);
 		attribute.setPersonAttributeTypeUuid(Constants.SYNC_CLASS_ATTRIB_TYPE_LIGHT + "(" + attributeTypeUuid + ")");
 		attribute.setCreatorUuid(Constants.SYNC_CLASS_USER_LIGHT + "(" + Constants.DAEMON_USER_UUID + ")");

@@ -97,4 +97,20 @@ public class AttributeDeserializerTest extends BaseContextTest {
 		assertEquals("11111111-1111-1111-1111-111111111111", attribute.getValue());
 	}
 	
+	@Test
+	public void createContextual_shouldMapEthnicityToConceptUuid() {
+		AttributeDeserializer deserializer = new AttributeDeserializer();
+		BeanProperty property = mock(BeanProperty.class);
+		Attribute annotation = mock(Attribute.class);
+		when(annotation.typePropertyName()).thenReturn(Constants.PROP_ATTR_TYPE_UUID_ETHNICITY);
+		when(property.getAnnotation(Attribute.class)).thenReturn(annotation);
+		
+		AttributeDeserializer contextual = (AttributeDeserializer) deserializer.createContextual(null, property);
+		
+		JsonParser parser = mock(JsonParser.class);
+		when(parser.getText()).thenReturn("LADINO");
+		PersonAttribute attribute = contextual.deserialize(parser, null);
+		assertEquals("33333333-3333-3333-3333-333333333333", attribute.getValue());
+	}
+	
 }
