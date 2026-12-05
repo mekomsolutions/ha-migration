@@ -42,6 +42,8 @@ public class Constants {
 	
 	public final static String PROP_ATTR_TYPE_UUID_IGSS = "attribute.type.uuid.igss";
 	
+	public final static String PROP_IGSS_ANSWERS_CONCEPT_UUIDS = "attribute.answers.concept.uuids.igss";
+	
 	public final static String PROP_ATTR_TYPE_UUID_EMERGENCY_CONTACT = "attribute.type.uuid.emergency.contact";
 	
 	public final static String PROP_ATTR_TYPE_UUID_EMERGENCY_PHONE = "attribute.type.uuid.emergency.phone";

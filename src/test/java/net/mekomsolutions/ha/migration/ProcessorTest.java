@@ -141,7 +141,7 @@ public class ProcessorTest extends BaseContextTest {
 		verifyAttribute(jsonNodes.get(9), pat1Uuid, "attr-type-spouse", "PEDRO MORALES");
 		verifyAttribute(jsonNodes.get(10), pat1Uuid, "attr-type-father", "JUAN LOPEZ");
 		verifyAttribute(jsonNodes.get(11), pat1Uuid, "attr-type-mother", "MARIA PEREZ");
-		verifyAttribute(jsonNodes.get(12), pat1Uuid, "attr-type-igss", "Si");
+		verifyAttribute(jsonNodes.get(12), pat1Uuid, "attr-type-igss", "55555555-5555-5555-5555-555555555555");
 		verifyAttribute(jsonNodes.get(13), pat1Uuid, "attr-type-emergency-contact", "JUAN LOPEZ");
 		verifyAttribute(jsonNodes.get(14), pat1Uuid, "attr-type-occupation", "COMERCIANTE");
 		verifyAttribute(jsonNodes.get(15), pat1Uuid, "attr-type-emergency-phone", "55598765");
@@ -160,7 +160,7 @@ public class ProcessorTest extends BaseContextTest {
 		verifyAttribute(jsonNodes.get(25), pat2Uuid, "attr-type-spouse", "");
 		verifyAttribute(jsonNodes.get(26), pat2Uuid, "attr-type-father", "JOSE GOMEZ");
 		verifyAttribute(jsonNodes.get(27), pat2Uuid, "attr-type-mother", "ANA SANTOS");
-		verifyAttribute(jsonNodes.get(28), pat2Uuid, "attr-type-igss", "No");
+		verifyAttribute(jsonNodes.get(28), pat2Uuid, "attr-type-igss", "66666666-6666-6666-6666-666666666666");
 		verifyAttribute(jsonNodes.get(29), pat2Uuid, "attr-type-emergency-contact", "PEDRO MORALES");
 		verifyAttribute(jsonNodes.get(30), pat2Uuid, "attr-type-occupation", "MAESTRA");
 		verifyAttribute(jsonNodes.get(31), pat2Uuid, "attr-type-emergency-phone", "SE IGNORA");

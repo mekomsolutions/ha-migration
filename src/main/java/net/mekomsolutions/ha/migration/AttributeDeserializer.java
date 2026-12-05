@@ -1,6 +1,7 @@
 package net.mekomsolutions.ha.migration;
 
 import static net.mekomsolutions.ha.migration.Constants.PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS;
+import static net.mekomsolutions.ha.migration.Constants.PROP_IGSS_ANSWERS_CONCEPT_UUIDS;
 import static net.mekomsolutions.ha.migration.Constants.PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS;
 
 import java.util.HashMap;
@@ -63,6 +64,8 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 			valueConceptUuidMap = parseMappings(env.getProperty(PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS));
 		} else if (Constants.PROP_ATTR_TYPE_UUID_ETHNICITY.equals(propName)) {
 			valueConceptUuidMap = parseMappings(env.getProperty(PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS));
+		} else if (Constants.PROP_ATTR_TYPE_UUID_IGSS.equals(propName)) {
+			valueConceptUuidMap = parseMappings(env.getProperty(PROP_IGSS_ANSWERS_CONCEPT_UUIDS));
 		}
 		
 		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber(), valueConceptUuidMap);
@@ -71,6 +74,10 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 	@Override
 	public PersonAttribute deserialize(JsonParser p, DeserializationContext ctxt) {
 		final String value = p.getText();
+		if (value == null) {
+			return null;
+		}
+		
 		if (isNumber) {
 			try {
 				Double.parseDouble(value);

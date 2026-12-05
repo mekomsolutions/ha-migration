@@ -61,6 +61,15 @@ public class AttributeDeserializerTest extends BaseContextTest {
 	}
 	
 	@Test
+	public void deserialize_shouldReturnNullWhenValueIsNull() {
+		AttributeDeserializer deserializer = new AttributeDeserializer("some-type-uuid", false);
+		JsonParser parser = mock(JsonParser.class);
+		when(parser.getText()).thenReturn(null);
+		
+		assertNull(deserializer.deserialize(parser, null));
+	}
+	
+	@Test
 	public void createContextual_shouldConfigureDeserializerFromAnnotation() {
 		AttributeDeserializer deserializer = new AttributeDeserializer();
 		BeanProperty property = mock(BeanProperty.class);
@@ -111,6 +120,22 @@ public class AttributeDeserializerTest extends BaseContextTest {
 		when(parser.getText()).thenReturn("LADINO");
 		PersonAttribute attribute = contextual.deserialize(parser, null);
 		assertEquals("33333333-3333-3333-3333-333333333333", attribute.getValue());
+	}
+	
+	@Test
+	public void createContextual_shouldMapIgssAnswersToConceptUuids() {
+		AttributeDeserializer deserializer = new AttributeDeserializer();
+		BeanProperty property = mock(BeanProperty.class);
+		Attribute annotation = mock(Attribute.class);
+		when(annotation.typePropertyName()).thenReturn(Constants.PROP_ATTR_TYPE_UUID_IGSS);
+		when(property.getAnnotation(Attribute.class)).thenReturn(annotation);
+		
+		AttributeDeserializer contextual = (AttributeDeserializer) deserializer.createContextual(null, property);
+		
+		JsonParser parser = mock(JsonParser.class);
+		when(parser.getText()).thenReturn("Si");
+		PersonAttribute attribute = contextual.deserialize(parser, null);
+		assertEquals("55555555-5555-5555-5555-555555555555", attribute.getValue());
 	}
 	
 }
