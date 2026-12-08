@@ -26,6 +26,12 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 	
 	private static Environment env;
 	
+	private static Map<String, String> maritalStatusValueConceptUuidMap;
+	
+	private static Map<String, String> ethnicityValueConceptUuidMap;
+	
+	private static Map<String, String> igssValueConceptUuidMap;
+	
 	private final String attributeTypeUuid;
 	
 	private final boolean isNumber;
@@ -59,16 +65,32 @@ public class AttributeDeserializer extends StdDeserializer<PersonAttribute> {
 			env = Context.getBean(Environment.class);
 		}
 		
-		Map<String, String> valueConceptUuidMap = Map.of();
+		Map<String, String> valueConceptUuidMap = getValueConceptUuidMap(propName);
+		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber(), valueConceptUuidMap);
+	}
+	
+	private Map<String, String> getValueConceptUuidMap(String propName) {
 		if (Constants.PROP_ATTR_TYPE_UUID_MARITAL_STATUS.equals(propName)) {
-			valueConceptUuidMap = parseMappings(env.getProperty(PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS));
+			if (maritalStatusValueConceptUuidMap == null) {
+				maritalStatusValueConceptUuidMap = parseMappings(env.getProperty(PROP_MARITAL_STATUS_ANSWERS_CONCEPT_UUIDS));
+			}
+			
+			return maritalStatusValueConceptUuidMap;
 		} else if (Constants.PROP_ATTR_TYPE_UUID_ETHNICITY.equals(propName)) {
-			valueConceptUuidMap = parseMappings(env.getProperty(PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS));
+			if (ethnicityValueConceptUuidMap == null) {
+				ethnicityValueConceptUuidMap = parseMappings(env.getProperty(PROP_ETHNICITY_ANSWERS_CONCEPT_UUIDS));
+			}
+			
+			return ethnicityValueConceptUuidMap;
 		} else if (Constants.PROP_ATTR_TYPE_UUID_IGSS.equals(propName)) {
-			valueConceptUuidMap = parseMappings(env.getProperty(PROP_IGSS_ANSWERS_CONCEPT_UUIDS));
+			if (igssValueConceptUuidMap == null) {
+				igssValueConceptUuidMap = parseMappings(env.getProperty(PROP_IGSS_ANSWERS_CONCEPT_UUIDS));
+			}
+			
+			return igssValueConceptUuidMap;
 		}
 		
-		return new AttributeDeserializer(env.getProperty(propName), annotation.isNumber(), valueConceptUuidMap);
+		return Map.of();
 	}
 	
 	@Override
